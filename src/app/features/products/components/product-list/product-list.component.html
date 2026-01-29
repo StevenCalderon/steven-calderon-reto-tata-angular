@@ -1,0 +1,108 @@
+<div class="product-list-container">
+  <!-- Header -->
+  <div class="bank-header">
+    <div class="logo-container">
+      <span class="bank-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+          <path d="M12 2L2 7v2h20V7L12 2zM4 11h16v11H4V11z"/>
+        </svg>
+      </span>
+      <h1>BANCO</h1>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Search and add button -->
+    <div class="actions-bar">
+      <div class="search-container">
+        <input 
+          type="text" 
+          [ngModel]="searchTerm()" 
+          (ngModelChange)="onSearchChange($event)"
+          placeholder="Search..."
+          class="search-input"
+        >
+      </div>
+      <button routerLink="/products/create" class="add-button">
+        Agregar
+      </button>
+    </div>
+
+    <!-- Products table -->
+    <div class="table-container">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>
+              Logo
+            </th>
+            <th>
+              Nombre del producto
+              <span class="info-icon" aria-hidden="true">i</span>
+            </th>
+            <th>
+              Descripción
+              <span class="info-icon" aria-hidden="true">i</span>
+            </th>
+            <th>
+              Fecha de liberación
+              <span class="info-icon" aria-hidden="true">i</span>
+            </th>
+            <th>
+              Fecha de reestructuración
+              <span class="info-icon" aria-hidden="true">i</span>
+            </th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of paginatedProducts">
+            <td class="logo-cell">
+              <div class="product-logo">
+                <img-logo [src]="product.logo" [name]="product.name"></img-logo>
+              </div>
+            </td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+            <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <button class="menu-button" (click)="toggleMenu($event, product.id)" aria-label="Menú de acciones">
+                <span class="menu-dots" aria-hidden="true">&#8942;</span>
+              </button>
+              <div class="menu-dropdown" [class.show]="activeMenu() === product.id">
+                <button (click)="onEdit(product.id)">Editar</button>
+                <button (click)="onDelete(product.id)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer with pagination -->
+    <div class="table-footer">
+      <div class="results-info">
+        {{ filteredProducts().length }} Resultados
+      </div>
+      <div class="items-per-page">
+        <select 
+          [ngModel]="itemsPerPage()" 
+          (ngModelChange)="onItemsPerPageChange($event)"
+        >
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <app-confirmation-modal
+    [isOpen]="showDeleteModal()"
+    [title]="'¿Estás seguro de eliminar el producto ' + getProductName(productToDelete() || '') + '?'"
+    (confirm)="confirmDelete()"
+    (cancel)="closeDeleteModal()"
+  ></app-confirmation-modal>
+</div>
+

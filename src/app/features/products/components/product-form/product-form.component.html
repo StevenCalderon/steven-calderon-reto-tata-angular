@@ -1,0 +1,127 @@
+<div class="form-container">
+  <!-- Header -->
+  <div class="bank-header">
+    <div class="logo-container">
+      <span class="bank-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+          <path d="M12 2L2 7v2h20V7L12 2zM4 11h16v11H4V11z"/>
+        </svg>
+      </span>
+      <h1>BANCO</h1>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="content-wrapper">
+    <div class="form-card">
+      <a routerLink="/products" class="back-link">&#8592; Regresar a productos</a>
+      <h2>{{ isEditMode ? 'Editar Producto' : 'Formulario de Registro' }}</h2>
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <!-- ID -->
+          <div class="form-group">
+            <label for="id">ID</label>
+            <input 
+              type="text" 
+              id="id" 
+              formControlName="id"
+              [class.error]="productForm.get('id')?.invalid && productForm.get('id')?.touched"
+            >
+            <span class="error-message" *ngIf="getErrorMessage('id')">
+              {{ getErrorMessage('id') }}
+            </span>
+          </div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input 
+              type="text" 
+              id="name" 
+              formControlName="name"
+              [class.error]="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+            >
+            <span class="error-message" *ngIf="getErrorMessage('name')">
+              {{ getErrorMessage('name') }}
+            </span>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group full-width">
+            <label for="description">Descripción</label>
+            <input 
+              type="text" 
+              id="description" 
+              formControlName="description"
+              [class.error]="productForm.get('description')?.invalid && productForm.get('description')?.touched"
+            >
+            <span class="error-message" *ngIf="getErrorMessage('description')">
+              {{ getErrorMessage('description') }}
+            </span>
+          </div>
+
+          <!-- Logo -->
+          <div class="form-group">
+            <label for="logo">Logo</label>
+            <input 
+              type="text" 
+              id="logo" 
+              formControlName="logo"
+              [class.error]="productForm.get('logo')?.invalid && productForm.get('logo')?.touched"
+            >
+            <span class="error-message" *ngIf="getErrorMessage('logo')">
+              {{ getErrorMessage('logo') }}
+            </span>
+          </div>
+
+          <!-- Release Date -->
+          <div class="form-group">
+            <label for="date_release">Fecha Liberación</label>
+            <input 
+              type="date" 
+              id="date_release" 
+              formControlName="date_release"
+              [class.error]="productForm.get('date_release')?.invalid && productForm.get('date_release')?.touched"
+            >
+            <span class="error-message" *ngIf="getErrorMessage('date_release')">
+              {{ getErrorMessage('date_release') }}
+            </span>
+          </div>
+
+          <!-- Revision Date -->
+          <div class="form-group">
+            <label for="date_revision">Fecha Revisión</label>
+            <input 
+              type="date" 
+              id="date_revision" 
+              formControlName="date_revision"
+              readonly
+              [class.error]="productForm.get('date_revision')?.invalid && productForm.get('date_revision')?.touched"
+            >
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button 
+            type="button" 
+            class="btn-reset" 
+            (click)="onReset()"
+            [disabled]="submitting"
+          >
+            Reiniciar
+          </button>
+          <button 
+            type="submit" 
+            class="btn-submit" 
+            [disabled]="submitting">
+            <span *ngIf="submitting" class="spinner"></span>
+            {{ submitting ? '' : (isEditMode ? 'Actualizar' : 'Agregar') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
