@@ -2,9 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ERROR_MESSAGES_BY_STATUS, ID_NOT_VALID } from '../../../../shared/constants/error.constants';
+import { ID_NOT_VALID } from '../../../../shared/constants/error.constants';
 import { FIELD_LABELS } from '../../../../shared/constants/field-labels.const';
-import { ErrorModalService } from '../../../../shared/services/error-modal.service';
 import { formatDateToYYYYMMDD, parseLocalDate } from '../../../../shared/utils/date.util';
 import { dateNotBeforeTodayValidator } from '../../../../shared/utils/validators.util';
 import { ProductFormService } from './product-form.service';
@@ -21,7 +20,6 @@ export class ProductFormComponent implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   productFormService = inject(ProductFormService);
-  errorModalService = inject(ErrorModalService);
   productForm!: FormGroup;
   isEditMode = false;
   submitting = false;
@@ -144,11 +142,6 @@ export class ProductFormComponent implements OnInit {
         this.submitting = false;
         if (error.message === ID_NOT_VALID) {
           this.productForm.get('id')?.setErrors({ idNotValid: true });
-          return;
-        }
-        const errorIsDefined: boolean = ERROR_MESSAGES_BY_STATUS[Number(error.status) as keyof typeof ERROR_MESSAGES_BY_STATUS] !== undefined;
-        if (!errorIsDefined) {
-          this.errorModalService.showError('Ocurrió un error inesperado.\n Error: ' + error.message);
         }
       },
       complete: () => {

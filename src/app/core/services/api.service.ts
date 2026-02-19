@@ -7,7 +7,6 @@ import { IProduct, IProductCreateResponse, IProductListResponse } from '../../fe
   providedIn: 'root'
 })
 export class ApiService {
-  /** Relative URL: in dev, ng serve proxies /bp to backend (e.g. TATA-ORIGINAL on 3002) to avoid CORS. */
   private readonly API_URL = '/bp';
 
   constructor(private http: HttpClient) {}
